@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our Countdown</title>
+<meta name="claude:search" content="A shared countdown timer for two people. Set the title, date, names, message, emoji and color, and see days, hours, minutes and seconds remaining.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--c:#d6456b;--bg:#faf7f8;--card:#fff;--t:#24181c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171214;--card:#241c1f;--t:#f6eef0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171214;--card:#241c1f;--t:#f6eef0;color-scheme:dark}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--t);font-family:system-ui,sans-serif;text-align:center}
+main{max-width:30rem;margin:auto;padding:2rem 1rem}
+#e{font-size:4rem}h1{margin:.3rem 0;overflow-wrap:anywhere}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:1.5rem 0}
+.box{background:var(--card);border-radius:1rem;padding:1rem 0;border-bottom:4px solid var(--c)}
+.box b{display:block;font-size:2rem;color:var(--c);font-variant-numeric:tabular-nums}
+details{background:var(--card);border-radius:1rem;padding:1rem;text-align:left;margin-top:2rem}
+label{display:block;margin-top:.7rem;font-size:.9rem}
+input{width:100%;padding:.55rem;font:inherit;background:var(--bg);color:var(--t);border:1px solid #8886;border-radius:.5rem}
+input[type=color]{height:2.6rem}
+button{margin-top:1rem;width:100%;padding:.7rem;border:2px solid var(--c);background:none;color:var(--t);font:inherit;font-weight:600;border-radius:.5rem;cursor:pointer}
+#bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+#bg span{position:absolute;bottom:-3rem;opacity:.35;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#bg span{animation:none;bottom:var(--y)}}
+#q{margin:1.5rem 0 0;font-size:1.3rem;line-height:2;color:var(--c);min-height:5rem}
+body{background:linear-gradient(165deg,var(--bg) 40%,#d6456b33) fixed,var(--bg)}
+#e{display:inline-block;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.1)}60%{transform:scale(1)}}
+h1,#q{font-family:Georgia,'Times New Roman',serif}
+.box{box-shadow:0 6px 20px #d6456b33}
+@media (prefers-reduced-motion:reduce){#e{animation:none}}
+body{background:radial-gradient(circle at 15% 10%,#ff8fab55,transparent 45%),radial-gradient(circle at 90% 35%,#c9a0ff44,transparent 45%),radial-gradient(circle at 30% 95%,#ffc48a55,transparent 50%),var(--bg);background-attachment:fixed;min-height:100vh}
+:root,:root:not([data-theme="light"]),:root[data-theme="light"],:root[data-theme="dark"]{--bg:#120a2a;--card:#ffffff14;--t:#fff4f8;--c:#ff8fb3!important;color-scheme:dark}
+body{background:radial-gradient(circle at 80% 8%,#fff6d5 0 28px,#fff6d533 34px,transparent 90px),radial-gradient(1px 1px at 20% 30%,#fff,transparent) 0 0/90px 110px,radial-gradient(1.5px 1.5px at 70% 60%,#fff9,transparent) 0 0/140px 130px,linear-gradient(180deg,#0d0824,#3a1650 60%,#8a3565);background-attachment:fixed}
+#love{width:auto;padding:.7rem 1.6rem;border-radius:3rem;background:#ff8fb333}
+#q{cursor:pointer}
+.pop{position:fixed;pointer-events:none;font-size:1.6rem;animation:pop 1.2s ease-out forwards}
+@keyframes pop{to{transform:translate(var(--x),var(--dy)) scale(1.5);opacity:0}}
+#m,#note{font-size:.85rem}
+:root,:root:not([data-theme="light"]),:root[data-theme="light"],:root[data-theme="dark"]{--bg:#5c0612;--card:#ffffff1c;--c:#ffd7a8!important}
+body{background:radial-gradient(circle at 50% 0,#e0303e,transparent 60%),linear-gradient(180deg,#9b0d20,#4a030d);background-attachment:fixed}
+#note{direction:rtl;min-height:3rem;font-size:1rem}
+#yes,#no{width:auto;min-width:5rem;border-radius:3rem;transition:transform .2s}
+</style></head><body><div id="bg" aria-hidden="true"></div><main>
+<div id="e">💞</div><h1 id="h" dir="auto">Our Engagement 💍</h1><div id="n" dir="auto"></div>
+<p><small>Soon, a beautiful new beginning 🤍</small></p>
+<div id="grid"></div><p id="m" dir="auto"></p>
+<p id="q" dir="rtl" lang="ar" role="button" tabindex="0"></p>
+<button id="love" type="button">دوس هنا 👀</button>
+<p dir="rtl">مستني اليوم ده؟ 🙃</p>
+<button id="yes" type="button">أيوه</button> <button id="no" type="button">لأ</button>
+<p id="note" role="status">دوس في أي حتة، أو على الجملة نفسها ✨</p></main>
+<script>
+const $=id=>document.getElementById(id), keys=["title","date","names","msg","emoji","color"];
+let s={};
+const DEF="2027-01-01T00:00:00+02:00";
+const Q=["مش هقول إني مستنية اليوم ده… أنا بس بعدّ الثواني 👀", "في ناس وجودها بيفرق… ومش هقول مين 🤭", "أنا عادية جدًا على فكرة… العدّاد هو اللي متحمس ⏳", "فيه كلام كتير، بس كل حاجة في وقتها 🤍", "يا أحلى قرار أنا خدته 🤍", "مستنيين اليوم ده من زماااان ⏳", "ربنا يباركلي فيك وفي أيامنا، ونكون مبسوطين على طول مع بعض 🤲"];
+let qi=0;const quote=()=>{$("q").textContent=Q[qi++%Q.length]};quote();setInterval(quote,8000);
+[..."💍🌹💖✨🕊️💐🤍🌸💞🥂💗🌙💘🌷💕⭐💍🌹💖✨🕊️💐🤍🌸💞🥂💗🌙💘🌷💕⭐"].forEach((ch,i)=>{const e=document.createElement("span");e.textContent=ch;e.style.cssText=`left:${i*37%97}%;font-size:${1+i%4*.4}rem;animation-duration:${12+i%7*2}s;animation-delay:-${i*3%19}s;--y:${i*53%95}%`;$("bg").append(e)});
+function show(){
+  $("h").textContent=s.title||"Our Engagement 💍";$("e").textContent=s.emoji||"💞";$("n").textContent=s.names||"";
+  document.documentElement.style.setProperty("--c",s.color||"#d6456b");tick();
+}
+function tick(){
+  const at=Date.parse(s.date||DEF), left=Math.max(0,Math.floor((at-Date.now())/1000))||0;
+  const v=[Math.floor(left/86400),Math.floor(left/3600)%24,Math.floor(left/60)%60,left%60];
+  $("grid").innerHTML=["days","hours","min","sec"].map((l,i)=>`<div class="box"><b>${v[i]}</b>${l}</div>`).join("");
+  $("m").textContent=left?(s.msg||"Closer every second 💫"):"Today we get engaged! 💍 ألف مبروك لنا 🤍";
+}
+const R=["بتدوس عليا ليه؟ دوس تاني كده 🤨", "بصراحة، إنت غالي أوي أوي عندها… وإنت عارف هي مين 🤭", "لا، مش هقول أكتر من كده النهارده 🙊", "طب دووس كده، يمكن أضعف 👀", "كنت عارفة إنك هتدوس 😏", "ضحكت عليك، كفاية كده 😂"];let ri=0;
+function burst(x,y){for(let i=0;i<10;i++){const e=document.createElement("span");e.className="pop";e.textContent=["💖","💗","🌹","✨","💍"][i%5];e.style.cssText=`left:${x}px;top:${y}px;--x:${Math.random()*200-100}px;--dy:${Math.random()*-180-20}px`;document.body.append(e);setTimeout(()=>e.remove(),1200)}}
+addEventListener("click",e=>{const r=e.target.getBoundingClientRect();burst(e.clientX||r.left+r.width/2,e.clientY||r.top)});
+$("love").onclick=()=>{$("note").textContent=R[ri++%R.length]};
+$("q").onclick=quote;$("q").onkeydown=e=>{if(e.key==="Enter")quote()};
+$("yes").onclick=e=>{$("note").textContent="كنت حاسة… وأنا كمان، بس ماتاخدش على كده 🤭";burst(innerWidth/2,innerHeight/2)};
+let esc=0;const run=()=>{$("no").style.transform=`translate(${Math.random()*160-80}px,${Math.random()*80-40}px)`;$("note").textContent=["متأكد؟ 🤨","فكّر تاني 😌","الزرار نفسه مش موافق 😂"][esc++%3]};
+$("no").onclick=run;$("no").onpointerenter=e=>{if(e.pointerType==="mouse")run()};
+show();setInterval(tick,1000);
+</script></body></html>

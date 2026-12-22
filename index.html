@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap">
 <title>Our Countdown</title>
 <meta name="claude:search" content="A shared countdown timer for two people. Set the title, date, names, message, emoji and color, and see days, hours, minutes and seconds remaining.">
 <style>
@@ -42,12 +44,24 @@ body{background:radial-gradient(circle at 80% 8%,#fff6d5 0 28px,#fff6d533 34px,t
 body{background:radial-gradient(circle at 50% 0,#e0303e,transparent 60%),linear-gradient(180deg,#9b0d20,#4a030d);background-attachment:fixed}
 #note{direction:rtl;min-height:3rem;font-size:1rem}
 #yes,#no{width:auto;min-width:5rem;border-radius:3rem;transition:transform .2s}
+body,button,h1,#q{font-family:Cairo,system-ui,sans-serif}
+#q{font-size:1.25rem;font-weight:600;line-height:1.9}
+#hint{min-height:2.2rem;margin:.6rem 0 1.2rem;font-size:1.05rem;font-weight:600}
+#no{transition:transform .08s}
+body,button{font-family:Tajawal,system-ui,sans-serif}
+h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.4rem,12vw,3.4rem);color:#ffe3c2;text-shadow:0 0 18px #ff8fb3aa}
+#q{font-family:'Aref Ruqaa',serif;font-size:1.45rem;background:#ffffff14;border:1px solid #ffd7a855;border-radius:1.5rem;padding:1rem;backdrop-filter:blur(6px)}
+.box{border:1px solid #ffd7a866;border-radius:1.2rem;background:linear-gradient(#ffffff2b,#ffffff0d);box-shadow:0 8px 24px #0005,inset 0 1px 0 #fff4}
+#love{border:1px solid #ffd7a8;background:linear-gradient(135deg,#ff6f9f,#c81d4e);color:#fff;box-shadow:0 6px 20px #ff6f9f66}
+#yes,#no{border:1px solid #ffd7a8;background:#ffffff1a}
+#hint,#note{color:#ffe3c2}
 </style></head><body><div id="bg" aria-hidden="true"></div><main>
 <div id="e">💞</div><h1 id="h" dir="auto">Our Engagement 💍</h1><div id="n" dir="auto"></div>
 <p><small>Soon, a beautiful new beginning 🤍</small></p>
 <div id="grid"></div><p id="m" dir="auto"></p>
 <p id="q" dir="rtl" lang="ar" role="button" tabindex="0"></p>
 <button id="love" type="button">دوس هنا 👀</button>
+<p id="hint" dir="rtl" role="status"></p>
 <p dir="rtl">مستني اليوم ده؟ 🙃</p>
 <button id="yes" type="button">أيوه</button> <button id="no" type="button">لأ</button>
 <p id="note" role="status">دوس في أي حتة، أو على الجملة نفسها ✨</p></main>
@@ -56,8 +70,8 @@ const $=id=>document.getElementById(id), keys=["title","date","names","msg","emo
 let s={};
 const DEF="2027-01-01T00:00:00+02:00";
 const Q=["مش هقول إني مستنية اليوم ده… أنا بس بعدّ الثواني 👀", "في ناس وجودها بيفرق… ومش هقول مين 🤭", "أنا عادية جدًا على فكرة… العدّاد هو اللي متحمس ⏳", "فيه كلام كتير، بس كل حاجة في وقتها 🤍", "يا أحلى قرار أنا خدته 🤍", "مستنيين اليوم ده من زماااان ⏳", "ربنا يباركلي فيك وفي أيامنا، ونكون مبسوطين على طول مع بعض 🤲"];
-let qi=0;const quote=()=>{$("q").textContent=Q[qi++%Q.length]};quote();setInterval(quote,8000);
-[..."💍🌹💖✨🕊️💐🤍🌸💞🥂💗🌙💘🌷💕⭐💍🌹💖✨🕊️💐🤍🌸💞🥂💗🌙💘🌷💕⭐"].forEach((ch,i)=>{const e=document.createElement("span");e.textContent=ch;e.style.cssText=`left:${i*37%97}%;font-size:${1+i%4*.4}rem;animation-duration:${12+i%7*2}s;animation-delay:-${i*3%19}s;--y:${i*53%95}%`;$("bg").append(e)});
+let qi=0;const quote=()=>{$("q").textContent=Q[qi++%Q.length]};quote();setInterval(quote,3500);
+["🩷","💗","💖","💕","🩷","💓","💗","🩷","💞","💖","💕","🩷","💗","💓","💖","🩷"].forEach((ch,i)=>{const e=document.createElement("span");e.textContent=ch;e.style.cssText=`left:${i*37%97}%;font-size:${1+i%4*.4}rem;animation-duration:${12+i%7*2}s;animation-delay:-${i*3%19}s;--y:${i*53%95}%`;$("bg").append(e)});
 function show(){
   $("h").textContent=s.title||"Our Engagement 💍";$("e").textContent=s.emoji||"💞";$("n").textContent=s.names||"";
   document.documentElement.style.setProperty("--c",s.color||"#d6456b");tick();
@@ -69,12 +83,12 @@ function tick(){
   $("m").textContent=left?(s.msg||"Closer every second 💫"):"Today we get engaged! 💍 ألف مبروك لنا 🤍";
 }
 const R=["بتدوس عليا ليه؟ دوس تاني كده 🤨", "بصراحة، إنت غالي أوي أوي عندها… وإنت عارف هي مين 🤭", "لا، مش هقول أكتر من كده النهارده 🙊", "طب دووس كده، يمكن أضعف 👀", "كنت عارفة إنك هتدوس 😏", "ضحكت عليك، كفاية كده 😂"];let ri=0;
-function burst(x,y){for(let i=0;i<10;i++){const e=document.createElement("span");e.className="pop";e.textContent=["💖","💗","🌹","✨","💍"][i%5];e.style.cssText=`left:${x}px;top:${y}px;--x:${Math.random()*200-100}px;--dy:${Math.random()*-180-20}px`;document.body.append(e);setTimeout(()=>e.remove(),1200)}}
+function burst(x,y){for(let i=0;i<10;i++){const e=document.createElement("span");e.className="pop";e.textContent=["🩷","💗","💖","💕","💓"][i%5];e.style.cssText=`left:${x}px;top:${y}px;--x:${Math.random()*200-100}px;--dy:${Math.random()*-180-20}px`;document.body.append(e);setTimeout(()=>e.remove(),1200)}}
 addEventListener("click",e=>{const r=e.target.getBoundingClientRect();burst(e.clientX||r.left+r.width/2,e.clientY||r.top)});
-$("love").onclick=()=>{$("note").textContent=R[ri++%R.length]};
+$("love").onclick=()=>{$("hint").textContent=R[ri++%R.length]};
 $("q").onclick=quote;$("q").onkeydown=e=>{if(e.key==="Enter")quote()};
 $("yes").onclick=e=>{$("note").textContent="كنت حاسة… وأنا كمان، بس ماتاخدش على كده 🤭";burst(innerWidth/2,innerHeight/2)};
-let esc=0;const run=()=>{$("no").style.transform=`translate(${Math.random()*160-80}px,${Math.random()*80-40}px)`;$("note").textContent=["متأكد؟ 🤨","فكّر تاني 😌","الزرار نفسه مش موافق 😂"][esc++%3]};
+let esc=0;const run=()=>{$("no").style.transform=`translate(${(Math.random()<.5?-1:1)*(50+Math.random()*60)}px,${Math.random()*80-40}px)`;$("note").textContent=["متأكد؟ 🤨","فكّر تاني 😌","الزرار نفسه مش موافق 😂"][esc++%3]};
 $("no").onclick=run;$("no").onpointerenter=e=>{if(e.pointerType==="mouse")run()};
 show();setInterval(tick,1000);
 </script></body></html>
